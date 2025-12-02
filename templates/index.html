@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Green Split Form With Video</title>
+
+<style>
+    *{margin:0;padding:0;}
+
+    body {
+        font-family:Arial;
+        color:white;
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+    }
+
+    /* FULL BACKGROUND VIDEO */
+    .bg-video {
+        position:fixed;
+        top:0;
+        left:0;
+        width:100%;
+        height:100%;
+        object-fit:cover;
+        z-index:-2;
+    }
+
+    /* dark overlay behind card */
+    .overlay {
+        position:fixed;
+        top:0;
+        left:0;
+        width:100%;
+        height:100%;
+        background: rgba(0,0,0,0.4);
+        z-index:-1;
+    }
+
+    .card {
+        width: 900px;
+        height: 500px;
+        display: flex;
+        border-radius: 16px;
+       
+        background: rgba(0, 20, 0, 0.55);
+        backdrop-filter: blur(4px);
+        box-shadow: 0 0 30px rgba(0,255,80,0.3);
+    }
+
+    .left {
+        width: 50%;
+        padding: 40px;
+    }
+
+    h1 span { color: #31d866; }
+
+    input, textarea {
+        width: 100%;
+        padding: 12px;
+        margin: 10px 0;
+        border-radius: 8px;
+        background: rgba(0, 0, 0, 0.4);
+        border: 1px solid #00ff88;
+        color: white;
+    }
+
+    button {
+        width: 100%;
+        padding: 14px;
+        background: #00ff88;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .right {
+        width: 50%;
+        position: relative;
+        
+    }
+
+    .right video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        position: absolute;
+        top: 0;
+        left: 0;
+    }
+
+    .right::after {
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 30, 0, 0.45);
+        top: 0;
+        left: 0;
+    }
+</style>
+
+</head>
+<body>
+
+<!--OUTER BACKGROUND VIDEO-->
+<video class="bg-video" autoplay muted loop>
+    <source src="{{ url_for('static', filename='3130284-uhd_3840_2160_30fps.mp4') }}" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+
+<div class="card">
+
+    <div class="left">
+        <h1>Hello, <span>Welcome!</span></h1>
+
+                      <form action="/done" method="post">
+            <input type="text" placeholder="FullName" name="name" required>
+            <input type="email" placeholder="EmailAddress" name="email" required>
+            <input type="password" placeholder="Password" name="password" required>
+            <textarea placeholder="Message (optional)" name="message"></textarea>
+            <button type="submit">Sign Up</button>
+                    </form>
+     </div>
+
+    <div class="right">
+        <video autoplay muted loop>
+    <source src="{{ url_for('static', filename='100218-657132590_tiny.mp4') }}" type="video/mp4">
+</video>
+    </div>
+
+</div>
+
+</body>
+</html>
