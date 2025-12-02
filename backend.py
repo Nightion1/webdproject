@@ -25,8 +25,14 @@ def home():
         file.write(username+" "+email+" "+message+" "+password+"\n")
 
     return render_template("registered.html")
-
-
+@app.route("/view")
+def view():
+    try:
+        with open("data.txt", "r") as f:
+            content = f.read()
+        return f"<pre>{content}</pre>"
+    except:
+        return "data.txt not found or empty"
 
 
 
